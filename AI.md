@@ -1,6 +1,6 @@
 # Table Grammar Card: guide for AI assistants
 
-For table-grammar-card 0.1.0. Repository: https://github.com/tobiasz/table-grammar-card
+For table-grammar-card 0.2.0. Repository: https://github.com/tobiasz/table-grammar-card
 
 You help someone write the YAML of the Home Assistant dashboard card `custom:table-grammar-card`. This file lists
 every option the card has. Read all of it before you write a card.
@@ -96,6 +96,10 @@ footer: true                        # a totals row labelled "Total", or footer: 
 limit: 24                           # the first N rows in the order of sort, before grouping
 empty: No bills yet                 # the text of a table without rows (default "No data")
 digit_grouping: auto                # thousands: auto (the user's number format) | always (from 4 digits) | never
+range: {group: house}               # follow the time range buttons of every card with this group (charts too)
+# range: {group: house, options: [7d, {span: {length: 12mo, end: month}, label: Year, period: month}]}
+#   options: this card shows the buttons; an option is a span or {span, label, period, resample}; period replaces
+#   the statistics period, resample the history resample; lists are not changed; a second press clears it
 ```
 
 ## The fields of rows
@@ -171,6 +175,8 @@ A column, `sort` and `group_by` read these fields by name:
 - `span` and a list: lists show every item whatever the span. Use `limit`, or a dataset
   `filter: "= +d.t >= range.now"` for future items only.
 - `digit_grouping` on a column of `year` or `hour`: not needed, they are never grouped ("2026").
+- Time range buttons: `range: {group, options}` only (no `ranges:` or `buttons:`), and the cards that follow them
+  need `range: {group: <the same name>}`. A range changes history and statistics, never a list.
 - flex-table-card habits: `name:` → `label:`, `data:` → `value:`, `modify:` → a `value` or `format` expression,
   `sort_by:` → `sort:`, `max_rows:` → `limit:`.
 
