@@ -10,6 +10,9 @@ dates, bold and colors. Its **datasets** (`data:`) are those of
 
 Status: early (0.x). Built on TanStack Table 9. Not affiliated with TanStack.
 
+A table follows the time range buttons of a dashboard together with its charts (see
+[Shared time range](#shared-time-range), with a recording).
+
 Using an AI assistant to write your cards? Give it [AI.md](AI.md)
 ([raw](https://raw.githubusercontent.com/tobiasz/table-grammar-card/main/AI.md)): every option, the usual mistakes and
 tested examples in one file.
@@ -105,8 +108,9 @@ range: {group: house}             # see Shared time range
 [Chart Grammar Card](https://github.com/tobiasz/chart-grammar-card#card-options). An option without a value (`label:`
 on its own, which YAML reads as null) is an option not set. Unknown options of a column, of `sort` and of `group_by`
 are an error that names them (a typo would otherwise do nothing), as are two columns with one id, a `format` that is
-no time pattern and a `footer` without any column that has an `aggregate`. In a sections view the card spans the full
-width of its section by default.
+no time pattern, a `footer` without any column that has an `aggregate`, a dataset without a source and a duration the
+card cannot read (`span: "1month" is not a duration (s, min, h, d, w, mo, y: 1mo, 24h, 30d)`). In a sections view the
+card spans the full width of its section by default.
 
 ## Data
 
@@ -127,8 +131,9 @@ width of its section by default.
 
 Rows with a time `t` (statistics and history values, forecast items, a list item with `fields: {t: issued}`) also
 have the derived fields `hour`, `day`, `weekday`, `month` (the short month and year as text: "Dec 2026"), `year` (a
-number) and `date`, as in Chart Grammar Card; `group_by: year` uses one. A `state:` row's `t` is now; its entities'
-names (`series`) come from `names` or the entity:
+number) and `date`, as in Chart Grammar Card; `group_by: year` uses one. A list item's own key of one of these names
+wins over the derived field: bills with `month: "2024-01"` keep that text in `month`. A `state:` row's `t` is now;
+its entities' names (`series`) come from `names` or the entity:
 
 ```yaml
 type: custom:table-grammar-card
@@ -256,6 +261,8 @@ group_by:
   sorted by `t`.
 
 ## Shared time range
+
+![Four cards of a home dashboard following the time range buttons: 7 days, 30 days and a year; the moment pointed at in one chart shows in all three](https://raw.githubusercontent.com/tobiasz/table-grammar-card/main/docs/images/shared-time-range.gif)
 
 The table follows the time range buttons of a dashboard, as charts of
 [Chart Grammar Card](https://github.com/tobiasz/chart-grammar-card#shared-time-range) do: every card with the same
