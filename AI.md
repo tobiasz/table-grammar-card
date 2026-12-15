@@ -1,6 +1,6 @@
 # Table Grammar Card: guide for AI assistants
 
-For table-grammar-card 0.5.0. Repository: https://github.com/tobiasz/table-grammar-card
+For table-grammar-card 0.5.1. Repository: https://github.com/tobiasz/table-grammar-card
 
 You help someone write the YAML of the Home Assistant dashboard card `custom:table-grammar-card`. This file lists
 every option the card has. Read all of it before you write a card.
@@ -52,7 +52,7 @@ icon_color: '#fbbf24'
 header:                             # values next to the title: entity, attribute, name, unit, precision, transform
   - {entity: sensor.energy_bills, name: last bill, unit: €, precision: 2}
 #  or a dataset value: {data: bills, value: gross, aggregate: sum (last | first | sum | mean | min | max)}, with
-#  vs: another dataset (the change, counted up to now), delta: percent | difference | both, better: lower | higher;
+#  vs: another dataset (the change, counted up to now or the end of its own rows), delta: percent | difference | both, better: lower | higher;
 #  tap_action, hold_action, double_tap_action: Home Assistant actions (an entity item opens more-info on a tap)
 data:                               # datasets by name; each has one source; the table shows one dataset
   bills:
