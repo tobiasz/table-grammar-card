@@ -302,8 +302,8 @@ group_by: {by: month, open: first}
 footer: true
 ```
 
-- At first nothing is selected and every card shows its own `span`. A press selects that option for the group, and
-  a second press on it clears the selection.
+- At first nothing is selected and every card shows its own `span`, whose button is shown pressed if the card
+  offers it. A press selects that option for the group, and a second press on it clears the selection.
 - An option is a span or `{span, label, period, resample}`: `period` replaces the `period` of statistics datasets,
   `resample` the `resample` of history datasets, when the option sets them. Lists, states, forecasts and literal
   rows are not changed: a list shows every item whatever the range.
